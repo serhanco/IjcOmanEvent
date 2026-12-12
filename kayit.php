@@ -75,17 +75,17 @@ try {
         $mail->addCC($cc);
     }
     $mail->addReplyTo($reg['email'], $reg['full_name']);
-    $mail->Subject = 'New registration: ' . $reg['full_name'] . ' (' . $reg['institution'] . ')';
+    $mail->Subject = 'New contact request: ' . $reg['full_name'] . ' (' . $reg['institution'] . ')';
     $mail->isHTML(true);
     $siteUrl = $config['site_url'] ?? 'http://acibademijc.com/event/oman/';
-    $mail->Body = mail_layout($siteUrl, 'New registration request', 'A new registration request was submitted on the event page.', [
+    $mail->Body = mail_layout($siteUrl, 'New contact request', 'A new contact request (future events and collaborations) was submitted on the event page.', [
         ['Full Name', $reg['full_name']],
         ['Email', $reg['email']],
         ['Phone', $reg['phone']],
         ['Institution', $reg['institution']],
         ['Country', $reg['country']],
         ['Received (UTC)', gmdate('Y-m-d H:i')],
-    ], 'Reply to this email to answer the registrant directly.');
+    ], 'Reply to this email to answer the sender directly.');
     $mail->AltBody = "Full Name: {$reg['full_name']}\nEmail: {$reg['email']}\nPhone: {$reg['phone']}\n"
         . "Institution: {$reg['institution']}\nCountry: {$reg['country']}" . MAIL_SIGNATURE_TEXT;
     $mail->send();
@@ -95,14 +95,14 @@ try {
         $mail->clearCCs();
         $mail->clearReplyTos();
         $mail->addAddress($reg['email'], $reg['full_name']);
-        $mail->Subject = 'Your registration request: Modern Arthroplasty Conference, Oman';
-        $mail->Body = mail_layout($siteUrl, 'Registration request received', "Dear {$reg['full_name']},\n\nThank you for your interest in the Modern Arthroplasty Conference. We have received your registration request.", [
+        $mail->Subject = 'We received your details: Modern Arthroplasty Conference, Oman';
+        $mail->Body = mail_layout($siteUrl, 'Your details have been received', "Dear {$reg['full_name']},\n\nThank you for your interest in the Modern Arthroplasty Conference, which took place on December 11-12, 2026. We have received your details.", [
             ['Event', 'Modern Arthroplasty: Issues We Face in the Middle East'],
             ['Date', 'December 11-12, 2026'],
             ['Location', 'Oman'],
-        ], 'We will review your request and contact you shortly with further details.');
+        ], 'We will get in touch with you about future events and collaborations.');
         $mail->AltBody = "Dear {$reg['full_name']},\n\nThank you for your interest in the Modern Arthroplasty Conference "
-            . "(December 11-12, 2026, Oman). We have received your registration request and will contact you shortly."
+            . "(December 11-12, 2026, Oman). We have received your details and will get in touch with you about future events and collaborations."
             . MAIL_SIGNATURE_TEXT;
         $mail->send();
     }
